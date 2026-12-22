@@ -2,6 +2,7 @@ name: Build GestaltX (iOS 18)
 
 # 拉取上游 huami1314/GestaltX，套用 ios18.patch（iOS 18 兼容改造），用 GitHub
 # 托管的 macOS runner 出 ad-hoc 签名 IPA，并把 IPA 与补丁挂到 Release。
+# 若仓库里没有 ios18.patch，就从 PATCH_URL 下载一份。
 
 on:
   push:
@@ -14,6 +15,9 @@ permissions:
 concurrency:
   group: gestaltx-ios18-${{ github.ref }}
   cancel-in-progress: true
+
+env:
+  PATCH_URL: https://aka.doubaocdn.com/s/TK0qrRU3Gs
 
 jobs:
   build:
@@ -34,9 +38,13 @@ jobs:
       - name: Fetch GestaltX and apply the iOS 18 patch
         run: |
           set -euo pipefail
+          patch="$GITHUB_WORKSPACE/ios18.patch"
+          if [ ! -s "$patch" ]; then
+            curl -fsSL "$PATCH_URL" -o "$patch"
+          fi
           git clone --depth 1 https://github.com/huami1314/GestaltX.git src
           cd src
-          git apply --verbose "$GITHUB_WORKSPACE/ios18.patch"
+          git apply --verbose "$patch"
           git --no-pager diff --stat
 
       - name: Cache native device console
@@ -44,7 +52,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: src/Native/DeviceConsole/build/GXDeviceConsole.xcframework
-          key: gxconsole-${{ runner.os }}-${{ hashFiles('ios18.patch') }}
+          key: gxconsole-ios18-v1
 
       - name: Build native device console
         if: steps.console-cache.outputs.cache-hit != 'true'
@@ -82,4 +90,4 @@ jobs:
           gh release create "$tag" \
             --title "GestaltX ${VERSION} (iOS 18 build ${GITHUB_RUN_NUMBER})" \
             --notes "GestaltX ${VERSION} built from huami1314/GestaltX with ios18.patch. Supports iOS 18.0 - 27.4 Beta. Ad-hoc signed: re-sign with your own certificate and a shared App Group before installing." \
-            "$IPA" ios18.patch
+            "$IPA" "$GITHUB_WORKSPACE/ios18.patch"
