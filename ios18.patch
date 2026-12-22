@@ -1,5 +1,5 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 88a2004..5c05d55 100644
+index b432654..9f170c7 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -2,6 +2,22 @@
@@ -22,11 +22,11 @@ index 88a2004..5c05d55 100644
 +- Access failures report the exact channel error instead of a generic denial.
 +- `BGContinuedProcessingTask` stays iOS 26+ only and degrades to a foreground session on older systems.
 +
- ## [1.2.1] - 2026-12-22
+ ## [1.2.3] - 2026-12-23
  
- Build `12222343`.
+ Build `12230022`.
 diff --git a/CHANGELOG_ZH-CN.md b/CHANGELOG_ZH-CN.md
-index 75d5122..062d3a0 100644
+index a82c7e7..d2c80bd 100644
 --- a/CHANGELOG_ZH-CN.md
 +++ b/CHANGELOG_ZH-CN.md
 @@ -2,6 +2,22 @@
@@ -49,11 +49,11 @@ index 75d5122..062d3a0 100644
 +- 访问失败时报告具体通道错误，不再只给笼统的拒绝提示。
 +- `BGContinuedProcessingTask` 仍只在 iOS 26+ 使用，旧系统自动退回前台会话。
 +
- ## [1.2.1] - 2026-12-22
+ ## [1.2.3] - 2026-12-23
  
- 构建号 `12222343`。
+ 构建号 `12230022`。
 diff --git a/GestaltX.xcodeproj/project.pbxproj b/GestaltX.xcodeproj/project.pbxproj
-index ad0a2c3..6b2d0d8 100644
+index 5b7a651..6b2d0d8 100644
 --- a/GestaltX.xcodeproj/project.pbxproj
 +++ b/GestaltX.xcodeproj/project.pbxproj
 @@ -379,7 +379,7 @@
@@ -78,7 +78,7 @@ index ad0a2c3..6b2d0d8 100644
  				CLANG_ENABLE_MODULES = YES;
  				CODE_SIGN_ENTITLEMENTS = GestaltX/GestaltX.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 12222343;
+-				CURRENT_PROJECT_VERSION = 12230022;
 +				CURRENT_PROJECT_VERSION = 13000100;
  				DEVELOPMENT_TEAM = "";
  				ENABLE_PREVIEWS = YES;
@@ -93,7 +93,7 @@ index ad0a2c3..6b2d0d8 100644
  					"$(inherited)",
  					"@executable_path/Frameworks",
  				);
--				MARKETING_VERSION = 1.2.1;
+-				MARKETING_VERSION = 1.2.3;
 +				MARKETING_VERSION = 1.3.0;
  				OTHER_LDFLAGS = (
  					"$(inherited)",
@@ -102,7 +102,7 @@ index ad0a2c3..6b2d0d8 100644
  				CLANG_ENABLE_MODULES = YES;
  				CODE_SIGN_ENTITLEMENTS = GestaltX/GestaltX.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 12222343;
+-				CURRENT_PROJECT_VERSION = 12230022;
 +				CURRENT_PROJECT_VERSION = 13000100;
  				DEVELOPMENT_TEAM = "";
  				ENABLE_PREVIEWS = YES;
@@ -117,7 +117,7 @@ index ad0a2c3..6b2d0d8 100644
  					"$(inherited)",
  					"@executable_path/Frameworks",
  				);
--				MARKETING_VERSION = 1.2.1;
+-				MARKETING_VERSION = 1.2.3;
 +				MARKETING_VERSION = 1.3.0;
  				OTHER_LDFLAGS = (
  					"$(inherited)",
@@ -126,7 +126,7 @@ index ad0a2c3..6b2d0d8 100644
  				CLANG_ENABLE_OBJC_WEAK = NO;
  				CODE_SIGN_ENTITLEMENTS = ShareExtension/GestaltXShare.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 12222343;
+-				CURRENT_PROJECT_VERSION = 12230022;
 +				CURRENT_PROJECT_VERSION = 13000100;
  				DEVELOPMENT_TEAM = "";
  				GENERATE_INFOPLIST_FILE = NO;
@@ -138,7 +138,7 @@ index ad0a2c3..6b2d0d8 100644
  					"@executable_path/Frameworks",
  					"@executable_path/../../Frameworks",
  				);
--				MARKETING_VERSION = 1.2.1;
+-				MARKETING_VERSION = 1.2.3;
 +				MARKETING_VERSION = 1.3.0;
  				PRODUCT_BUNDLE_IDENTIFIER = com.huami.gestultx.ShareExtension;
  				PRODUCT_NAME = GestaltXShare;
@@ -147,7 +147,7 @@ index ad0a2c3..6b2d0d8 100644
  				CLANG_ENABLE_OBJC_WEAK = NO;
  				CODE_SIGN_ENTITLEMENTS = ShareExtension/GestaltXShare.entitlements;
  				CODE_SIGN_STYLE = Automatic;
--				CURRENT_PROJECT_VERSION = 12222343;
+-				CURRENT_PROJECT_VERSION = 12230022;
 +				CURRENT_PROJECT_VERSION = 13000100;
  				DEVELOPMENT_TEAM = "";
  				GENERATE_INFOPLIST_FILE = NO;
@@ -159,7 +159,7 @@ index ad0a2c3..6b2d0d8 100644
  					"@executable_path/Frameworks",
  					"@executable_path/../../Frameworks",
  				);
--				MARKETING_VERSION = 1.2.1;
+-				MARKETING_VERSION = 1.2.3;
 +				MARKETING_VERSION = 1.3.0;
  				PRODUCT_BUNDLE_IDENTIFIER = com.huami.gestultx.ShareExtension;
  				PRODUCT_NAME = GestaltXShare;
@@ -282,7 +282,7 @@ index dfeda0a..ab9a1bc 100644
  
  @interface GXMGTokenAccess : NSObject
 diff --git a/GestaltX/GXMGTokenAccess.m b/GestaltX/GXMGTokenAccess.m
-index c50f117..bb05979 100644
+index 032b436..1194c59 100644
 --- a/GestaltX/GXMGTokenAccess.m
 +++ b/GestaltX/GXMGTokenAccess.m
 @@ -7,6 +7,7 @@
@@ -406,7 +406,7 @@ index c50f117..bb05979 100644
  @implementation GXMGTokenAccess
  
  + (BOOL)handlesPath:(NSString *)path {
-@@ -820,6 +878,27 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
+@@ -823,6 +881,27 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
              }
          }
          if (legacyGroups.count) diagnostics[@"legacyGroups"] = legacyGroups;
@@ -434,7 +434,7 @@ index c50f117..bb05979 100644
          if (!legacyGroups.count) {
              gMGLogTag = selectedRoute == GXAccessRouteWorseQuery ? @"worse_query" :
                          (selectedRoute == GXAccessRouteHotd0g ? @"splork" : @"access");
-@@ -965,6 +1044,7 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
+@@ -968,6 +1047,7 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
          case GXMGTokenErrorLegacyFailed: return @"legacy symlink query returned no token";
          case GXMGTokenErrorConsume: return @"the MobileGestalt scope token was rejected";
          case GXMGTokenErrorProtectedGroup: return @"blocked on iOS 27.3+ to protect LiveContainer's certificate and App Group data";
@@ -580,14 +580,14 @@ index ed717a6..8aa78d3 100644
                          .font(.footnote).foregroundStyle(.secondary)
                  }
 diff --git a/README.md b/README.md
-index 74b8ea2..dd35c77 100644
+index d7238c4..5a7496d 100644
 --- a/README.md
 +++ b/README.md
 @@ -4,8 +4,8 @@
  
  <h1 align="center">GestaltX</h1>
  
--[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Version](https://img.shields.io/badge/version-1.2.3-blue)](https://github.com/huamidev/GestaltX)
 -[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#compatibility)
 +[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
 +[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#compatibility)
@@ -604,14 +604,14 @@ index 74b8ea2..dd35c77 100644
  Signing requires a certificate and provisioning profile with at least one usable App Group. Sign the app and its embedded share extension with at least one **common App Group**, and keep the extension when re-signing. Both processes detect their actual signed App Groups at runtime. Distributed IPAs carry ad-hoc signatures with these entitlements embedded so SideStore and AltStore can detect them when re-signing; they are not signed with a developer certificate.
  
 diff --git a/README_JA.md b/README_JA.md
-index 2757223..d009cdb 100644
+index 36baa35..df037e1 100644
 --- a/README_JA.md
 +++ b/README_JA.md
 @@ -4,8 +4,8 @@
  
  <h1 align="center">GestaltX</h1>
  
--[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Version](https://img.shields.io/badge/version-1.2.3-blue)](https://github.com/huamidev/GestaltX)
 -[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#互換性)
 +[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
 +[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#互換性)
@@ -628,14 +628,14 @@ index 2757223..d009cdb 100644
  署名には、使用可能な App Group を少なくとも 1 つ含む証明書とプロビジョニングプロファイルが必要です。アプリとそれに埋め込まれた共有拡張機能は、少なくとも 1 つの **共通の App Group** で署名し、再署名の際も拡張機能を残してください。どちらのプロセスも、実際に署名された App Group を実行時に検出します。配布されている IPA には、これらのエンタイトルメントを埋め込んだ ad-hoc 署名が施されているため、SideStore や AltStore が再署名時にそれらを検出できます。開発者証明書では署名されていません。
  
 diff --git a/README_KO.md b/README_KO.md
-index 59e1946..65e9b8e 100644
+index e560577..bba78a7 100644
 --- a/README_KO.md
 +++ b/README_KO.md
 @@ -4,8 +4,8 @@
  
  <h1 align="center">GestaltX</h1>
  
--[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Version](https://img.shields.io/badge/version-1.2.3-blue)](https://github.com/huamidev/GestaltX)
 -[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#호환성)
 +[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
 +[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#호환성)
@@ -652,14 +652,14 @@ index 59e1946..65e9b8e 100644
  앱을 서명하려면 App Group을 하나 이상 사용할 수 있는 인증서와 프로비저닝 프로파일이 필요합니다. 앱과 내장 공유 확장 프로그램이 **동일한 App Group을 하나 이상 사용하도록** 서명하고, 재서명할 때도 확장 프로그램을 유지하세요. 앱과 확장 프로그램은 실행 시 서명에 실제로 포함된 App Group을 확인합니다. 배포되는 IPA는 개발자 인증서 대신 ad-hoc 방식으로 서명되어 있으며, SideStore와 AltStore가 재서명할 때 인식할 수 있도록 해당 권한이 포함되어 있습니다.
  
 diff --git a/README_TR.md b/README_TR.md
-index 3f70851..afd3f50 100644
+index 00784bb..7a48c10 100644
 --- a/README_TR.md
 +++ b/README_TR.md
 @@ -4,8 +4,8 @@
  
  <h1 align="center">GestaltX</h1>
  
--[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Version](https://img.shields.io/badge/version-1.2.3-blue)](https://github.com/huamidev/GestaltX)
 -[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#uyumluluk)
 +[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
 +[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#uyumluluk)
@@ -676,14 +676,14 @@ index 3f70851..afd3f50 100644
  İmzalama, en az bir kullanılabilir App Group içeren bir sertifika ve provisioning profili gerektirir. Uygulamayı ve gömülü paylaşılan uzantısını en az bir **ortak App Group** ile imzalayın ve yeniden imzalarken uzantıyı koruyun. Her iki işlem de çalışma zamanında fiilen imzalanan App Group'larını saptar. Dağıtılan IPA'lar, SideStore ve AltStore'un yeniden imzalarken bunları algılayabilmesi için bu yetenekleri gömülü olarak taşıyan geçici (ad-hoc) imzalarla imzalanır; geliştirici sertifikasıyla imzalanmazlar.
  
 diff --git a/README_ZH-CN.md b/README_ZH-CN.md
-index ae634b5..8a97031 100644
+index 0171b13..78cd75e 100644
 --- a/README_ZH-CN.md
 +++ b/README_ZH-CN.md
 @@ -4,8 +4,8 @@
  
  <h1 align="center">GestaltX</h1>
  
--[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Version](https://img.shields.io/badge/version-1.2.3-blue)](https://github.com/huamidev/GestaltX)
 -[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#兼容性)
 +[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
 +[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#兼容性)
