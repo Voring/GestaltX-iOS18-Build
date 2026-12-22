@@ -53,9 +53,18 @@ index a82c7e7..d2c80bd 100644
  
  构建号 `12230022`。
 diff --git a/GestaltX.xcodeproj/project.pbxproj b/GestaltX.xcodeproj/project.pbxproj
-index 5b7a651..6b2d0d8 100644
+index 5b7a651..d25f8a1 100644
 --- a/GestaltX.xcodeproj/project.pbxproj
 +++ b/GestaltX.xcodeproj/project.pbxproj
+@@ -3,7 +3,7 @@
+ 	archiveVersion = 1;
+ 	classes = {
+ 	};
+-	objectVersion = 110;
++	objectVersion = 77;
+ 	objects = {
+ 
+ /* Begin PBXBuildFile section */
 @@ -379,7 +379,7 @@
  				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
  				GCC_WARN_UNUSED_FUNCTION = YES;
