@@ -1,0 +1,701 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 88a2004..5c05d55 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,22 @@
+ 
+ English | [简体中文](CHANGELOG_ZH-CN.md)
+ 
++## [1.3.0] - 2026-12-23
++
++Build `13000100`.
++
++### Added
++
++- iOS / iPadOS 18.0 – 25.x support. The app installs and runs there: field editing, presets, backups, and plist import/export work without device access.
++- iOS 18 – 25 access chain: an imported sandbox token covering the cache, a container-manager signed SystemGroup query, then a hotd0g FileProvider scope, with the legacy App Group query kept as a last resort.
++- The cache layout scan now tries every known query-descriptor shape, so the CH/A and WAPI offsets resolve from older MobileGestalt libraries as well.
++
++### Changed
++
++- Minimum deployment target lowered from iOS 26.0 to iOS 18.0.
++- Access failures report the exact channel error instead of a generic denial.
++- `BGContinuedProcessingTask` stays iOS 26+ only and degrades to a foreground session on older systems.
++
+ ## [1.2.1] - 2026-12-22
+ 
+ Build `12222343`.
+diff --git a/CHANGELOG_ZH-CN.md b/CHANGELOG_ZH-CN.md
+index 75d5122..062d3a0 100644
+--- a/CHANGELOG_ZH-CN.md
++++ b/CHANGELOG_ZH-CN.md
+@@ -2,6 +2,22 @@
+ 
+ [English](CHANGELOG.md) | 简体中文
+ 
++## [1.3.0] - 2026-12-23
++
++构建号 `13000100`。
++
++### 新增
++
++- 支持 iOS / iPadOS 18.0 – 25.x：可在这些系统上安装运行，字段编辑、预设、备份、plist 导入导出不依赖设备访问。
++- iOS 18 – 25 访问链：覆盖 cache 的导入沙盒 Token → 带 container-manager 权限的 SystemGroup 查询 → hotd0g FileProvider 授权，legacy App Group 查询留作最后兜底。
++- 缓存布局扫描会逐个尝试已知的查询描述符结构，CH/A 与 WAPI 偏移在较旧的 MobileGestalt 库上也能解析。
++
++### 调整
++
++- 最低部署目标由 iOS 26.0 降到 iOS 18.0。
++- 访问失败时报告具体通道错误，不再只给笼统的拒绝提示。
++- `BGContinuedProcessingTask` 仍只在 iOS 26+ 使用，旧系统自动退回前台会话。
++
+ ## [1.2.1] - 2026-12-22
+ 
+ 构建号 `12222343`。
+diff --git a/GestaltX.xcodeproj/project.pbxproj b/GestaltX.xcodeproj/project.pbxproj
+index ad0a2c3..6b2d0d8 100644
+--- a/GestaltX.xcodeproj/project.pbxproj
++++ b/GestaltX.xcodeproj/project.pbxproj
+@@ -379,7 +379,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+ 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+@@ -437,7 +437,7 @@
+ 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+ 				GCC_WARN_UNUSED_FUNCTION = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+ 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+ 				MTL_ENABLE_DEBUG_INFO = NO;
+ 				MTL_FAST_MATH = YES;
+@@ -455,7 +455,7 @@
+ 				CLANG_ENABLE_MODULES = YES;
+ 				CODE_SIGN_ENTITLEMENTS = GestaltX/GestaltX.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 12222343;
++				CURRENT_PROJECT_VERSION = 13000100;
+ 				DEVELOPMENT_TEAM = "";
+ 				ENABLE_PREVIEWS = YES;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -467,12 +467,12 @@
+ 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+ 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+ 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+ 				LD_RUNPATH_SEARCH_PATHS = (
+ 					"$(inherited)",
+ 					"@executable_path/Frameworks",
+ 				);
+-				MARKETING_VERSION = 1.2.1;
++				MARKETING_VERSION = 1.3.0;
+ 				OTHER_LDFLAGS = (
+ 					"$(inherited)",
+ 					"-lc++",
+@@ -504,7 +504,7 @@
+ 				CLANG_ENABLE_MODULES = YES;
+ 				CODE_SIGN_ENTITLEMENTS = GestaltX/GestaltX.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 12222343;
++				CURRENT_PROJECT_VERSION = 13000100;
+ 				DEVELOPMENT_TEAM = "";
+ 				ENABLE_PREVIEWS = YES;
+ 				GENERATE_INFOPLIST_FILE = YES;
+@@ -516,12 +516,12 @@
+ 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+ 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+ 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+ 				LD_RUNPATH_SEARCH_PATHS = (
+ 					"$(inherited)",
+ 					"@executable_path/Frameworks",
+ 				);
+-				MARKETING_VERSION = 1.2.1;
++				MARKETING_VERSION = 1.3.0;
+ 				OTHER_LDFLAGS = (
+ 					"$(inherited)",
+ 					"-lc++",
+@@ -552,17 +552,17 @@
+ 				CLANG_ENABLE_OBJC_WEAK = NO;
+ 				CODE_SIGN_ENTITLEMENTS = ShareExtension/GestaltXShare.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 12222343;
++				CURRENT_PROJECT_VERSION = 13000100;
+ 				DEVELOPMENT_TEAM = "";
+ 				GENERATE_INFOPLIST_FILE = NO;
+ 				INFOPLIST_FILE = ShareExtension/Info.plist;
+-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+ 				LD_RUNPATH_SEARCH_PATHS = (
+ 					"$(inherited)",
+ 					"@executable_path/Frameworks",
+ 					"@executable_path/../../Frameworks",
+ 				);
+-				MARKETING_VERSION = 1.2.1;
++				MARKETING_VERSION = 1.3.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.huami.gestultx.ShareExtension;
+ 				PRODUCT_NAME = GestaltXShare;
+ 				REGISTER_APP_GROUPS = YES;
+@@ -585,17 +585,17 @@
+ 				CLANG_ENABLE_OBJC_WEAK = NO;
+ 				CODE_SIGN_ENTITLEMENTS = ShareExtension/GestaltXShare.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 12222343;
++				CURRENT_PROJECT_VERSION = 13000100;
+ 				DEVELOPMENT_TEAM = "";
+ 				GENERATE_INFOPLIST_FILE = NO;
+ 				INFOPLIST_FILE = ShareExtension/Info.plist;
+-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
++				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+ 				LD_RUNPATH_SEARCH_PATHS = (
+ 					"$(inherited)",
+ 					"@executable_path/Frameworks",
+ 					"@executable_path/../../Frameworks",
+ 				);
+-				MARKETING_VERSION = 1.2.1;
++				MARKETING_VERSION = 1.3.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.huami.gestultx.ShareExtension;
+ 				PRODUCT_NAME = GestaltXShare;
+ 				REGISTER_APP_GROUPS = YES;
+diff --git a/GestaltX/AboutView.swift b/GestaltX/AboutView.swift
+index ddd6129..b235370 100644
+--- a/GestaltX/AboutView.swift
++++ b/GestaltX/AboutView.swift
+@@ -144,8 +144,10 @@ struct CompatibilityView: View {
+         List {
+             Section(L("worse_query")) {
+                 Text(VersionSupport.range).font(.headline)
+-                LabeledContent("iOS 26.x", value: L("Supported"))
+-                LabeledContent("iOS 27.0 – 27.4 Beta", value: L("Supported"))
++                LabeledContent("iOS 18.0 – 27.4 Beta", value: L("Supported"))
++                if let note = VersionSupport.accessNote {
++                    Text(note).font(.footnote).foregroundStyle(.secondary)
++                }
+                 Text(L("Available paths and MobileGestalt presets vary by device and OS build."))
+                     .font(.subheadline).foregroundStyle(.secondary)
+                 Link(L("Read Upstream Compatibility"), destination: URL(string: "https://github.com/forcequitOS/worse_query")!)
+diff --git a/GestaltX/DeviceConsoleBackgroundTask.swift b/GestaltX/DeviceConsoleBackgroundTask.swift
+index 476e4a4..187114c 100644
+--- a/GestaltX/DeviceConsoleBackgroundTask.swift
++++ b/GestaltX/DeviceConsoleBackgroundTask.swift
+@@ -35,7 +35,15 @@ final class DeviceConsoleBackgroundTask {
+     private var pendingFraction: Double?
+ 
+     #if canImport(BackgroundTasks)
+-    private var activeTask: BGContinuedProcessingTask?
++    /// Stored as `AnyObject` because a stored property cannot be marked with an
++    /// availability attribute; `continuedTask` re-applies the iOS 26 type.
++    private var activeTask: AnyObject?
++
++    @available(iOS 26.0, *)
++    private var continuedTask: BGContinuedProcessingTask? {
++        get { activeTask as? BGContinuedProcessingTask }
++        set { activeTask = newValue }
++    }
+     #endif
+ 
+     var isRunning: Bool {
+@@ -53,7 +61,10 @@ final class DeviceConsoleBackgroundTask {
+                 forTaskWithIdentifier: Self.identifier,
+                 using: .main
+             ) { [weak self] task in
+-                guard let task = task as? BGContinuedProcessingTask else { task.setTaskCompleted(success: false); return }
++                guard #available(iOS 26.0, *), let task = task as? BGContinuedProcessingTask else {
++                    task.setTaskCompleted(success: false)
++                    return
++                }
+                 self?.attach(task)
+             }
+             if !registrationSucceeded {
+@@ -110,7 +121,7 @@ final class DeviceConsoleBackgroundTask {
+         #if canImport(BackgroundTasks)
+         pendingSubtitle = subtitle
+         pendingFraction = fraction
+-        guard #available(iOS 26.0, *), let task = activeTask else { return }
++        guard #available(iOS 26.0, *), let task = continuedTask else { return }
+         task.updateTitle(task.title, subtitle: subtitle)
+         if let fraction {
+             task.progress.totalUnitCount = 100
+@@ -128,7 +139,7 @@ final class DeviceConsoleBackgroundTask {
+             onExpire = nil
+             return
+         }
+-        if let activeTask {
++        if let activeTask = continuedTask {
+             activeTask.setTaskCompleted(success: success)
+         } else if let requestIdentifier {
+             // The system has not launched the task yet; cancel the pending
+@@ -146,7 +157,7 @@ final class DeviceConsoleBackgroundTask {
+     #if canImport(BackgroundTasks)
+     @available(iOS 26.0, *)
+     private func attach(_ task: BGContinuedProcessingTask) {
+-        activeTask = task
++        continuedTask = task
+         if let subtitle = pendingSubtitle {
+             task.updateTitle(task.title, subtitle: subtitle)
+             if let fraction = pendingFraction {
+@@ -157,8 +168,8 @@ final class DeviceConsoleBackgroundTask {
+         task.expirationHandler = { [weak self] in
+             // The system is ending the task: stop native work and release it.
+             self?.onExpire?()
+-            self?.activeTask?.setTaskCompleted(success: false)
+-            self?.activeTask = nil
++            self?.continuedTask?.setTaskCompleted(success: false)
++            self?.continuedTask = nil
+             self?.requestIdentifier = nil
+         }
+     }
+diff --git a/GestaltX/GXMGTokenAccess.h b/GestaltX/GXMGTokenAccess.h
+index dfeda0a..ab9a1bc 100644
+--- a/GestaltX/GXMGTokenAccess.h
++++ b/GestaltX/GXMGTokenAccess.h
+@@ -25,6 +25,16 @@
+ //  Both paths return the same consumed handle. Callers release it with
+ //  worse_query_release()/sandbox_extension_release().
+ 
++//  iOS 18.0 – 25.x (legacy cache, no App Group query escape):
++//      the cache lives at the same SystemGroup path, but containermanagerd only
++//      hands out its scope to a client that already has a channel:
++//        - an imported sandbox token covering the Caches directory, or
++//        - a signing with com.apple.private.MobileContainerManager.allowed /
++//          ...otherIdLookup (class 13 SystemGroup query), or
++//        - a hotd0g FileProvider scope for the directory.
++//      All three are tried in that order; the App Group query is kept as a last
++//      resort because older builds are not guaranteed to refuse it.
++
+ #import <Foundation/Foundation.h>
+ #import "GXHotd0gAccess.h"
+ 
+@@ -39,6 +49,7 @@ typedef NS_ENUM(NSInteger, GXMGTokenError) {
+     GXMGTokenErrorLegacyFailed = -45,   // legacy symlink query produced no token
+     GXMGTokenErrorConsume = -46,        // sandbox_extension_consume rejected it
+     GXMGTokenErrorProtectedGroup = -47, // only active host App Group available (refused to protect cert/data)
++    GXMGTokenErrorLegacyOSNoRoute = -48,// iOS 18 – 25: no channel can reach the cache on this signing
+ };
+ 
+ @interface GXMGTokenAccess : NSObject
+diff --git a/GestaltX/GXMGTokenAccess.m b/GestaltX/GXMGTokenAccess.m
+index c50f117..bb05979 100644
+--- a/GestaltX/GXMGTokenAccess.m
++++ b/GestaltX/GXMGTokenAccess.m
+@@ -7,6 +7,7 @@
+ #import "GXCacheDirectory.h"
+ #import "GXEntitlementsReader.h"
+ #import "GXHotd0gAccess.h"
++#import "GXSystemGroupAccess.h"
+ #import "worse_query.h"
+ 
+ #import <dlfcn.h>
+@@ -630,6 +631,15 @@ static BOOL GXMGLegacyProtectedGroupAllowed(NSString *group, NSString * _Nullabl
+     return YES;
+ }
+ 
++/// Operation flags accepted by container_query for an App Group's Caches part.
++/// iOS 26 and 27 answer the first entry; older container managers are probed
++/// with the other known shapes instead of reporting a dead route.
++static NSArray<NSNumber *> *GXMGLegacyQueryFlags(void) {
++    NSOperatingSystemVersion os = NSProcessInfo.processInfo.operatingSystemVersion;
++    if (os.majorVersion >= 26) return @[@(0x8100000000ULL)];
++    return @[@(0x8100000000ULL), @(0x8000000000ULL), @(0x800000000ULL)];
++}
++
+ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSString *, id> *diagnostics) {
+     if ([GXMGTokenAccess isProtectedAppGroup:group containerPath:nil] &&
+         !GXMGLegacyProtectedGroupAllowed(group, nil)) {
+@@ -657,24 +667,32 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
+     __block NSString *tokenTail = @"";
+     NSError *restoreError = nil;
+     BOOL restored = GXWithTemporaryCacheLink([NSURL fileURLWithPath:caches], GXMGSystemGroupCaches, ^int64_t {
+-        NSArray<NSString *> *tokens = nil;
+-        NSArray<NSString *> *paths = GXMGQuery(group, 3, 0x8100000000ULL, &tokens);
+-        NSString *token = (tokens.count && tokens.firstObject.length) ? tokens.firstObject : nil;
+-        tokenTail = token.length > 180 ? [token substringFromIndex:token.length - 180] : (token ?: @"");
+-        GXMLog(@"legacy query group=%@ count=%lu tok=%d tail=%@",
+-               group, (unsigned long)paths.count, token ? 1 : 0, tokenTail.length ? tokenTail : @"-");
+-        if (!token.length) return GXMGTokenErrorLegacyFailed;
+-        NSString *tokenPath = GXMGTokenPath(token);
+-        if (![tokenPath hasPrefix:GXMGSystemGroupCaches]) {
+-            GXMLog(@"legacy token path mismatch: %@", tokenPath);
+-            return GXMGTokenErrorConsume;
+-        }
+-        int64_t handle = gMGAPI.consume(token.UTF8String);
+-        if (handle < 0) {
+-            GXMLog(@"legacy consume failed handle=%lld errno=%d", (long long)handle, errno);
+-            return GXMGTokenErrorConsume;
++        // iOS 26 and 27 accept flags 0x8100000000 here; older container managers
++        // used a different operation-flag set, so a build that answers with the
++        // plain read-write bit is not treated as a failure.
++        for (NSNumber *flagValue in GXMGLegacyQueryFlags()) {
++            uint64_t flags = flagValue.unsignedLongLongValue;
++            NSArray<NSString *> *tokens = nil;
++            NSArray<NSString *> *paths = GXMGQuery(group, 3, flags, &tokens);
++            NSString *token = (tokens.count && tokens.firstObject.length) ? tokens.firstObject : nil;
++            tokenTail = token.length > 180 ? [token substringFromIndex:token.length - 180] : (token ?: @"");
++            GXMLog(@"legacy query group=%@ flags=0x%llX count=%lu tok=%d tail=%@",
++                   group, (unsigned long long)flags, (unsigned long)paths.count, token ? 1 : 0,
++                   tokenTail.length ? tokenTail : @"-");
++            if (!token.length) continue;
++            NSString *tokenPath = GXMGTokenPath(token);
++            if (![tokenPath hasPrefix:GXMGSystemGroupCaches]) {
++                GXMLog(@"legacy token path mismatch: %@", tokenPath);
++                return GXMGTokenErrorConsume;
++            }
++            int64_t handle = gMGAPI.consume(token.UTF8String);
++            if (handle < 0) {
++                GXMLog(@"legacy consume failed handle=%lld errno=%d", (long long)handle, errno);
++                return GXMGTokenErrorConsume;
++            }
++            return handle;
+         }
+-        return handle;
++        return GXMGTokenErrorLegacyFailed;
+     }, &acquired, &restoreError);
+     if (!restored) {
+         if (acquired >= 0) {
+@@ -690,6 +708,46 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
+     return acquired;
+ }
+ 
++/// iOS 18.0 – 25.x. The App Group container query is an iOS 26 bug, so on older
++/// builds the SystemGroup scope has to come from a channel the process already
++/// has. Every channel reports its own error, and the legacy query stays last so
++/// a build that still answers it is not refused.
++static int64_t GXMGLegacyOSAcquire(GXAccessRoute route, NSArray<NSString *> *groups,
++                                   NSMutableDictionary<NSString *, id> *diagnostics) {
++    if (route != GXAccessRouteWorseQuery) {
++        if ([GXSystemGroupAccess entitled]) {
++            int64_t handle = [GXSystemGroupAccess acquirePath:GXMGSystemGroupCaches];
++            diagnostics[@"systemgroup"] = @(handle);
++            diagnostics[@"systemgroupDetail"] = [GXSystemGroupAccess diagnostics];
++            if (handle >= 0) {
++                GXMLog(@"systemgroup privilege route: handle=%lld", (long long)handle);
++                return handle;
++            }
++            GXMLog(@"systemgroup privilege route refused: %@", [GXSystemGroupAccess descriptionForError:handle]);
++        } else {
++            GXMLog(@"container-manager privilege absent; class 13 SystemGroup route skipped");
++        }
++        if ([GXHotd0gAccess supported]) {
++            NSString *channel = nil;
++            NSDictionary<NSString *, id> *detail = nil;
++            int64_t handle = [GXHotd0gAccess acquirePath:GXMGSystemGroupCaches route:&channel detail:&detail];
++            diagnostics[@"splork"] = @(handle);
++            if (channel.length) diagnostics[@"splorkChannel"] = channel;
++            if (detail.count) diagnostics[@"splorkDetail"] = detail;
++            GXMLog(@"splork channel=%@ handle=%lld %@", channel.length ? channel : @"none", (long long)handle,
++                   handle >= 0 ? @"" : [GXHotd0gAccess descriptionForError:handle]);
++            if (handle >= 0) return handle;
++        }
++        if (route == GXAccessRouteHotd0g) return GXMGTokenErrorLegacyOSNoRoute;
++    }
++    for (NSString *group in groups) {
++        int64_t handle = GXMGLegacyTokenForGroup(group, diagnostics);
++        if (handle >= 0) return handle;
++        if (handle == GXMGTokenErrorProtectedGroup) return handle;
++    }
++    return GXMGTokenErrorLegacyOSNoRoute;
++}
++
+ @implementation GXMGTokenAccess
+ 
+ + (BOOL)handlesPath:(NSString *)path {
+@@ -820,6 +878,27 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
+             }
+         }
+         if (legacyGroups.count) diagnostics[@"legacyGroups"] = legacyGroups;
++
++        // iOS 18.0 – 25.x: no App Group query route on those builds, so try the
++        // channels this signing actually has before reporting anything.
++        if (os.majorVersion < 26) {
++            diagnostics[@"mode"] = @"legacy-os";
++            gMGLogTag = @"access";
++            GXMLog(@"acquire path=%@ os=%@ selected=%@: iOS 18 – 25 chain (systemgroup / splork / legacy query) groups=%@",
++                   path, osText, GXAccessRouteName(selectedRoute),
++                   groups.count ? [groups componentsJoinedByString:@","] : @"-");
++            int64_t handle = GXMGLegacyOSAcquire(selectedRoute, legacyGroups, diagnostics);
++            diagnostics[@"handle"] = @(handle);
++            if (handle >= 0) {
++                BOOL writable = access(GXMGSystemGroupCaches.fileSystemRepresentation, W_OK) == 0;
++                diagnostics[@"cachesWritable"] = @(writable);
++                GXMLog(@"granted handle=%lld cachesWritable=%d", (long long)handle, writable);
++                return handle;
++            }
++            GXMLog(@"failed: %@ (%lld)", [self descriptionForError:handle], (long long)handle);
++            return handle;
++        }
++
+         if (!legacyGroups.count) {
+             gMGLogTag = selectedRoute == GXAccessRouteWorseQuery ? @"worse_query" :
+                         (selectedRoute == GXAccessRouteHotd0g ? @"splork" : @"access");
+@@ -965,6 +1044,7 @@ static int64_t GXMGLegacyTokenForGroup(NSString *group, NSMutableDictionary<NSSt
+         case GXMGTokenErrorLegacyFailed: return @"legacy symlink query returned no token";
+         case GXMGTokenErrorConsume: return @"the MobileGestalt scope token was rejected";
+         case GXMGTokenErrorProtectedGroup: return @"blocked on iOS 27.3+ to protect LiveContainer's certificate and App Group data";
++        case GXMGTokenErrorLegacyOSNoRoute: return @"iOS 18 – 25 has no MobileGestalt scope on this signing: import a sandbox token or use a signing with the container-manager entitlement";
+         default: return @"unknown MobileGestalt token failure";
+     }
+ }
+diff --git a/GestaltX/GestaltManager.swift b/GestaltX/GestaltManager.swift
+index 300fd28..c2fdaf8 100644
+--- a/GestaltX/GestaltManager.swift
++++ b/GestaltX/GestaltManager.swift
+@@ -54,7 +54,7 @@ final class GestaltManager: ObservableObject {
+             if handle == GXMGTokenError.protectedGroup.rawValue {
+                 throw GestaltFailure("Blocked on iOS 27.3 and later to protect LiveContainer's certificate and App Group data. Sign LiveContainer with an extra unused App Group, or install GestaltX standalone.")
+             }
+-            throw GestaltFailure("MobileGestalt access was denied. Check the OS version, signing entitlements, and Session Log.")
++            throw GestaltFailure("MobileGestalt access was denied: " + GXMGTokenAccess.description(forError: handle))
+             #endif
+         }, release: { worse_query_release($0) }, eventSink: { text in
+             let tagged = text.hasPrefix("[") ? text : "[device] " + text
+diff --git a/GestaltX/MobileGestaltCacheLayout.swift b/GestaltX/MobileGestaltCacheLayout.swift
+index adba6ab..80c91a0 100644
+--- a/GestaltX/MobileGestaltCacheLayout.swift
++++ b/GestaltX/MobileGestaltCacheLayout.swift
+@@ -28,6 +28,16 @@ struct MobileGestaltCacheLayout: Codable, Equatable, Sendable {
+         #endif
+     }()
+ 
++    /// Field offsets inside a query descriptor. The 64-byte descriptors in the
++    /// iOS 26/27 libraries hold the signed cache index at +0x3A and the query
++    /// type at +0x3C. Older libraries pack the same two fields earlier, so every
++    /// known shape is tried and only an internally consistent one is accepted.
++    private static let descriptorFields: [(index: Int, type: Int)] = [
++        (0x3A, 0x3C), (0x38, 0x3A), (0x36, 0x38), (0x34, 0x36), (0x32, 0x34), (0x30, 0x32)
++    ]
++
++    private enum Key: Hashable { case other, greenTea, notGreenTea, wapi }
++
+     func matches(_ document: GestaltDocument) -> Bool {
+         guard (1...16384).contains(slotCount), (0..<slotCount).contains(greenTeaIndex),
+               (0..<slotCount).contains(notGreenTeaIndex), greenTeaIndex != notGreenTeaIndex,
+@@ -53,15 +63,11 @@ struct MobileGestaltCacheLayout: Codable, Equatable, Sendable {
+         return try scan(strings: strings, stringAddress: address.uint64Value, constants: constants)
+     }
+ 
+-    // Modern MobileGestalt query descriptors are 64 bytes. Their first pointer
+-    // identifies the exact obfuscated key; +0x3A is the signed cache index and
+-    // +0x3C is the query type (11 = Boolean). Resolve both independently.
+     static func scan(strings: Data, stringAddress: UInt64, constants: [Data]) throws -> Self {
+         let failure = GestaltFailure("Unable to resolve this device's MobileGestalt cache layout.")
+         guard !strings.isEmpty, strings.count <= 32 * 1024 * 1024,
+               stringAddress <= UInt64.max - UInt64(strings.count),
+               constants.count <= 8, constants.allSatisfy({ $0.count <= 32 * 1024 * 1024 }) else { throw failure }
+-        enum Key: Hashable { case other, greenTea, notGreenTea, wapi }
+         var hashes: [UInt64: Key] = [:]
+         var uuids = Set<String>()
+         strings.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
+@@ -86,8 +92,28 @@ struct MobileGestaltCacheLayout: Codable, Equatable, Sendable {
+                 start = end + 1
+             }
+         }
+-        // Ambiguous UUIDs or descriptors are rejected rather than guessed.
++        // Ambiguous UUIDs are rejected rather than guessed.
+         guard uuids.count == 1, let uuid = uuids.first else { throw failure }
++
++        var lastFailure: Error = failure
++        for fields in descriptorFields {
++            do {
++                return try scan(uuid: uuid, hashes: hashes, constants: constants, fields: fields)
++            } catch {
++                lastFailure = error
++            }
++        }
++        throw lastFailure
++    }
++
++    // Query descriptors are located by their first pointer, which identifies the
++    // exact obfuscated key; the cache index and the query type are then read at
++    // the offsets of the descriptor shape being tested. A shape is accepted only
++    // when both target keys resolve to one index each, at the same field
++    // position, and the slot count is consistent with the rest of the table.
++    private static func scan(uuid: String, hashes: [UInt64: Key], constants: [Data],
++                             fields: (index: Int, type: Int)) throws -> Self {
++        let failure = GestaltFailure("Unable to resolve this device's MobileGestalt cache layout.")
+         var indices = Set<Int>()
+         var targets: [Key: Set<Int>] = [:]
+         var wapiIndices = Set<Int>()
+@@ -101,8 +127,8 @@ struct MobileGestaltCacheLayout: Codable, Equatable, Sendable {
+                     // dereferenced. Compare its canonical user address only.
+                     let pointer = UInt64(littleEndian: raw.loadUnaligned(fromByteOffset: offset, as: UInt64.self)) & 0x0000_FFFF_FFFF_FFFF
+                     guard let key = hashes[pointer] else { continue }
+-                    let index = Int(Int16(littleEndian: raw.loadUnaligned(fromByteOffset: offset + 0x3A, as: Int16.self)))
+-                    let type = UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: offset + 0x3C, as: UInt32.self))
++                    let index = Int(Int16(littleEndian: raw.loadUnaligned(fromByteOffset: offset + fields.index, as: Int16.self)))
++                    let type = UInt32(littleEndian: raw.loadUnaligned(fromByteOffset: offset + fields.type, as: UInt32.self))
+                     if key == .wapi {
+                         if type == 11 && index >= 0 && index < 16384 {
+                             wapiIndices.insert(index)
+diff --git a/GestaltX/VersionSupport.swift b/GestaltX/VersionSupport.swift
+index 73b2524..567dad3 100644
+--- a/GestaltX/VersionSupport.swift
++++ b/GestaltX/VersionSupport.swift
+@@ -3,13 +3,22 @@ import Foundation
+ 
+ enum VersionSupport {
+     // Supported OS versions; individual capabilities still depend on device access.
+-    static let range = "iOS 26.0 – 27.4 Beta"
++    static let range = "iOS 18.0 – 27.4 Beta"
++
++    /// iOS 18 – 25 keep the legacy MobileGestalt cache and have no App Group
++    /// container-query escape, so those builds have to reach the cache through a
++    /// different channel (see GXMGTokenAccess).
++    static var legacy: Bool { ProcessInfo.processInfo.operatingSystemVersion.majorVersion < 26 }
+ 
+     static func contains(_ version: OperatingSystemVersion) -> Bool {
+-        if version.majorVersion == 26 { return true }
++        if (18...26).contains(version.majorVersion) { return true }
+         if version.majorVersion == 27 { return version.minorVersion <= 4 }
+         return false
+     }
+     static var current: Bool { contains(ProcessInfo.processInfo.operatingSystemVersion) }
++    /// Extra line shown under the version, so an unsupported build is not a mystery.
++    static var accessNote: String? {
++        legacy ? L("iOS 18 – 25 needs an existing MobileGestalt scope: a signing with the container-manager entitlement, or an imported sandbox token. The App Group query route only exists on iOS 26 and later.") : nil
++    }
+     static var label: String { L(current ? "Supported" : "Unsupported") }
+ }
+diff --git a/GestaltX/WelcomeView.swift b/GestaltX/WelcomeView.swift
+index ed717a6..8aa78d3 100644
+--- a/GestaltX/WelcomeView.swift
++++ b/GestaltX/WelcomeView.swift
+@@ -19,8 +19,11 @@ struct WelcomeView: View {
+                 }
+                 Section(L("Compatibility")) {
+                     Text(VersionSupport.range).fontWeight(.medium)
+-                    LabeledContent("iOS 26.0 – 27.4 Beta", value: L("Supported"))
++                    LabeledContent("iOS 18.0 – 27.4 Beta", value: L("Supported"))
+                     LabeledContent("iOS", value: "\(UIDevice.current.systemVersion) (\(VersionSupport.label))")
++                    if let note = VersionSupport.accessNote {
++                        Text(note).font(.footnote).foregroundStyle(.secondary)
++                    }
+                     Text(L("System access and available features vary by OS version, device and signing."))
+                         .font(.footnote).foregroundStyle(.secondary)
+                 }
+diff --git a/README.md b/README.md
+index 74b8ea2..dd35c77 100644
+--- a/README.md
++++ b/README.md
+@@ -4,8 +4,8 @@
+ 
+ <h1 align="center">GestaltX</h1>
+ 
+-[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#compatibility)
++[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
++[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#compatibility)
+ [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
+ [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
+ 
+@@ -45,7 +45,7 @@ Recovery currently recognizes iPhone 11 through iPhone 15/15 Plus (including the
+ 
+ ## Compatibility
+ 
+-Supports **iOS / iPadOS 26.0 – 27.4 Beta**. On iOS 26 and 27.0–27.2 the MobileGestalt cache uses the legacy App Group container query; iOS 27.3+ uses the hotd0g/splork parent grant plus single-group race. Powered by [worse_query](https://github.com/forcequitOS/worse_query) and [hotd0g](https://github.com/lostfnm/hotd0g). **worse_query only works on iOS / iPadOS 27.3 beta 1 and earlier; 27.3 beta 2 and later use the hotd0g/splork route for MobileGestalt access.** Available features depend on the device and OS; local plist editing is also supported.
++Supports **iOS / iPadOS 18.0 – 27.4 Beta**. On iOS 26 and 27.0–27.2 the MobileGestalt cache uses the legacy App Group container query; iOS 27.3+ uses the hotd0g/splork parent grant plus single-group race. **iOS 18.0 – 25.x kept the same cache path but has no App Group query route**, so those builds can only use a channel the process already has: an imported sandbox token covering the cache, a signing with `com.apple.private.MobileContainerManager.allowed` (`...otherIdLookup`) that answers the SystemGroup query, or a hotd0g FileProvider scope. Reading, editing, presets, backups and plist import/export work on iOS 18 without device access. Powered by [worse_query](https://github.com/forcequitOS/worse_query) and [hotd0g](https://github.com/lostfnm/hotd0g). **worse_query only works on iOS / iPadOS 27.3 beta 1 and earlier; 27.3 beta 2 and later use the hotd0g/splork route for MobileGestalt access.** Available features depend on the device and OS; local plist editing is also supported.
+ 
+ Signing requires a certificate and provisioning profile with at least one usable App Group. Sign the app and its embedded share extension with at least one **common App Group**, and keep the extension when re-signing. Both processes detect their actual signed App Groups at runtime. Distributed IPAs carry ad-hoc signatures with these entitlements embedded so SideStore and AltStore can detect them when re-signing; they are not signed with a developer certificate.
+ 
+diff --git a/README_JA.md b/README_JA.md
+index 2757223..d009cdb 100644
+--- a/README_JA.md
++++ b/README_JA.md
+@@ -4,8 +4,8 @@
+ 
+ <h1 align="center">GestaltX</h1>
+ 
+-[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#互換性)
++[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
++[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#互換性)
+ [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
+ [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
+ 
+@@ -37,7 +37,7 @@ iPhone と iPad 向けの MobileGestalt エディターです。開発者は [hu
+ 
+ ## 互換性
+ 
+-**iOS / iPadOS 26.0 – 27.4 Beta** に対応しています。iOS 26 と 27.0–27.2 ではレガシーの App Group クエリ、iOS 27.3+ では hotd0g/splork の親ディレクトリ許可と単一グループ race を使用します。[worse_query](https://github.com/forcequitOS/worse_query) と [hotd0g](https://github.com/lostfnm/hotd0g) を利用しています。**worse_query は iOS / iPadOS 27.3 beta 1 以前でのみ動作し、27.3 beta 2 以降は hotd0g/splork ルートを MobileGestalt アクセスに使用します。** 利用できる機能はデバイスと OS によって異なります。ローカルの plist の編集にも対応しています。
++**iOS / iPadOS 18.0 – 27.4 Beta** に対応しています。**iOS 18.0 – 25.x では既存の MobileGestalt スコープ（インポートしたサンドボックストークン、または container-manager 権限付きの署名）が必要で、App Group クエリ経路は iOS 26 以降にのみ存在します。**iOS 26 と 27.0–27.2 ではレガシーの App Group クエリ、iOS 27.3+ では hotd0g/splork の親ディレクトリ許可と単一グループ race を使用します。[worse_query](https://github.com/forcequitOS/worse_query) と [hotd0g](https://github.com/lostfnm/hotd0g) を利用しています。**worse_query は iOS / iPadOS 27.3 beta 1 以前でのみ動作し、27.3 beta 2 以降は hotd0g/splork ルートを MobileGestalt アクセスに使用します。** 利用できる機能はデバイスと OS によって異なります。ローカルの plist の編集にも対応しています。
+ 
+ 署名には、使用可能な App Group を少なくとも 1 つ含む証明書とプロビジョニングプロファイルが必要です。アプリとそれに埋め込まれた共有拡張機能は、少なくとも 1 つの **共通の App Group** で署名し、再署名の際も拡張機能を残してください。どちらのプロセスも、実際に署名された App Group を実行時に検出します。配布されている IPA には、これらのエンタイトルメントを埋め込んだ ad-hoc 署名が施されているため、SideStore や AltStore が再署名時にそれらを検出できます。開発者証明書では署名されていません。
+ 
+diff --git a/README_KO.md b/README_KO.md
+index 59e1946..65e9b8e 100644
+--- a/README_KO.md
++++ b/README_KO.md
+@@ -4,8 +4,8 @@
+ 
+ <h1 align="center">GestaltX</h1>
+ 
+-[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#호환성)
++[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
++[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#호환성)
+ [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
+ [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
+ 
+@@ -47,7 +47,7 @@ AI 활성화는 보통 지역 코드만 변경해도 시도할 수 있으며, 
+ 
+ ## 호환성
+ 
+-**iOS / iPadOS 26.0 – 27.4 Beta**를 지원합니다. iOS 26 및 27.0–27.2에서는 레거시 App Group 쿼리를, iOS 27.3+에서는 hotd0g/splork 상위 디렉터리 권한과 단일 그룹 race를 사용합니다. [worse_query](https://github.com/forcequitOS/worse_query)와 [hotd0g](https://github.com/lostfnm/hotd0g)를 사용합니다. **worse_query는 iOS / iPadOS 27.3 beta 1 이하에서만 작동하며 27.3 beta 2 이상에서는 MobileGestalt 접근에 hotd0g/splork 경로를 사용합니다.** 사용 가능한 기능은 기기와 OS에 따라 다르며, 로컬 plist 파일 편집도 지원합니다.
++**iOS / iPadOS 18.0 – 27.4 Beta**를 지원합니다. **iOS 18.0 – 25.x에서는 기존 MobileGestalt 스코프(가져온 샌드박스 토큰 또는 container-manager 권한 서명)가 필요하며, App Group 쿼리 경로는 iOS 26 이상에만 존재합니다.** iOS 26 및 27.0–27.2에서는 레거시 App Group 쿼리를, iOS 27.3+에서는 hotd0g/splork 상위 디렉터리 권한과 단일 그룹 race를 사용합니다. [worse_query](https://github.com/forcequitOS/worse_query)와 [hotd0g](https://github.com/lostfnm/hotd0g)를 사용합니다. **worse_query는 iOS / iPadOS 27.3 beta 1 이하에서만 작동하며 27.3 beta 2 이상에서는 MobileGestalt 접근에 hotd0g/splork 경로를 사용합니다.** 사용 가능한 기능은 기기와 OS에 따라 다르며, 로컬 plist 파일 편집도 지원합니다.
+ 
+ 앱을 서명하려면 App Group을 하나 이상 사용할 수 있는 인증서와 프로비저닝 프로파일이 필요합니다. 앱과 내장 공유 확장 프로그램이 **동일한 App Group을 하나 이상 사용하도록** 서명하고, 재서명할 때도 확장 프로그램을 유지하세요. 앱과 확장 프로그램은 실행 시 서명에 실제로 포함된 App Group을 확인합니다. 배포되는 IPA는 개발자 인증서 대신 ad-hoc 방식으로 서명되어 있으며, SideStore와 AltStore가 재서명할 때 인식할 수 있도록 해당 권한이 포함되어 있습니다.
+ 
+diff --git a/README_TR.md b/README_TR.md
+index 3f70851..afd3f50 100644
+--- a/README_TR.md
++++ b/README_TR.md
+@@ -4,8 +4,8 @@
+ 
+ <h1 align="center">GestaltX</h1>
+ 
+-[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#uyumluluk)
++[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
++[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#uyumluluk)
+ [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
+ [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
+ 
+@@ -45,7 +45,7 @@ Kurtarma şu anda iPhone 11'den iPhone 15/15 Plus'a kadar (ikinci ve üçüncü
+ 
+ ## Uyumluluk
+ 
+-**iOS / iPadOS 26.0 – 27.4 Beta** desteklenir. iOS 26 ve 27.0–27.2 sürümlerinde eski App Group sorgusu, iOS 27.3+ sürümlerinde hotd0g/splork üst dizin izni ve tek grup race kullanılır. [worse_query](https://github.com/forcequitOS/worse_query) ve [hotd0g](https://github.com/lostfnm/hotd0g) ile güçlendirilmiştir. **worse_query yalnızca iOS / iPadOS 27.3 beta 1 ve öncesinde çalışır; 27.3 beta 2 ve sonrası MobileGestalt erişimi için hotd0g/splork yolunu kullanır.** Kullanılabilir özellikler cihaza ve OS'a bağlıdır; yerel plist düzenlemesi de desteklenir.
++**iOS / iPadOS 18.0 – 27.4 Beta** desteklenir. **iOS 18.0 – 25.x için mevcut bir MobileGestalt kapsamı (içe aktarılmış sandbox token'ı veya container-manager yetkili imza) gerekir; App Group sorgu yolu yalnızca iOS 26 ve sonrasında bulunur.** iOS 26 ve 27.0–27.2 sürümlerinde eski App Group sorgusu, iOS 27.3+ sürümlerinde hotd0g/splork üst dizin izni ve tek grup race kullanılır. [worse_query](https://github.com/forcequitOS/worse_query) ve [hotd0g](https://github.com/lostfnm/hotd0g) ile güçlendirilmiştir. **worse_query yalnızca iOS / iPadOS 27.3 beta 1 ve öncesinde çalışır; 27.3 beta 2 ve sonrası MobileGestalt erişimi için hotd0g/splork yolunu kullanır.** Kullanılabilir özellikler cihaza ve OS'a bağlıdır; yerel plist düzenlemesi de desteklenir.
+ 
+ İmzalama, en az bir kullanılabilir App Group içeren bir sertifika ve provisioning profili gerektirir. Uygulamayı ve gömülü paylaşılan uzantısını en az bir **ortak App Group** ile imzalayın ve yeniden imzalarken uzantıyı koruyun. Her iki işlem de çalışma zamanında fiilen imzalanan App Group'larını saptar. Dağıtılan IPA'lar, SideStore ve AltStore'un yeniden imzalarken bunları algılayabilmesi için bu yetenekleri gömülü olarak taşıyan geçici (ad-hoc) imzalarla imzalanır; geliştirici sertifikasıyla imzalanmazlar.
+ 
+diff --git a/README_ZH-CN.md b/README_ZH-CN.md
+index ae634b5..8a97031 100644
+--- a/README_ZH-CN.md
++++ b/README_ZH-CN.md
+@@ -4,8 +4,8 @@
+ 
+ <h1 align="center">GestaltX</h1>
+ 
+-[![Version](https://img.shields.io/badge/version-1.2.1-blue)](https://github.com/huamidev/GestaltX)
+-[![Platform](https://img.shields.io/badge/iOS-26.0%20%7C%2027.4%20Beta-black?logo=apple)](#兼容性)
++[![Version](https://img.shields.io/badge/version-1.3.0-blue)](https://github.com/huamidev/GestaltX)
++[![Platform](https://img.shields.io/badge/iOS-18.0%20%7C%2027.4%20Beta-black?logo=apple)](#兼容性)
+ [![SwiftUI](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift)](https://github.com/huamidev/GestaltX)
+ [![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
+ 
+@@ -37,7 +37,7 @@
+ 
+ ## 兼容性
+ 
+-支持 **iOS / iPadOS 26.0 – 27.4 Beta**。iOS 26 与 27.0–27.2 的 MobileGestalt cache 走 legacy App Group 容器查询；iOS 27.3+ 走 hotd0g/splork 父目录授权 + 单组 race。基于 [worse_query](https://github.com/forcequitOS/worse_query) 与 [hotd0g](https://github.com/lostfnm/hotd0g)。**worse_query 只能在 iOS / iPadOS 27.3 beta 1 及以前使用；27.3 beta 2 及以后改用 hotd0g/splork 路由访问 MobileGestalt。** 功能可用性因设备与系统而异，同时支持本地 plist 编辑。
++支持 **iOS / iPadOS 18.0 – 27.4 Beta**。iOS 26 与 27.0–27.2 的 MobileGestalt cache 走 legacy App Group 容器查询；iOS 27.3+ 走 hotd0g/splork 父目录授权 + 单组 race。**iOS 18.0 – 25.x 的 cache 路径相同，但没有 App Group 查询路线**，只能用进程已有的通道：覆盖该 cache 的导入沙盒 Token、带 `com.apple.private.MobileContainerManager.allowed`（`...otherIdLookup`）签名并应答 SystemGroup 查询，或 hotd0g 的 FileProvider 授权。iOS 18 上读取、编辑、预设、备份与 plist 导入导出不依赖设备访问。基于 [worse_query](https://github.com/forcequitOS/worse_query) 与 [hotd0g](https://github.com/lostfnm/hotd0g)。**worse_query 只能在 iOS / iPadOS 27.3 beta 1 及以前使用；27.3 beta 2 及以后改用 hotd0g/splork 路由访问 MobileGestalt。** 功能可用性因设备与系统而异，同时支持本地 plist 编辑。
+ 
+ 签名所用的证书及描述文件必须提供至少一个可用的 App Group。主应用和内置分享扩展必须签入至少一个**相同的 App Group**，重签时请保留分享扩展。两者均会在运行时读取实际签名中的 App Group。发布的 IPA 使用 ad-hoc 签名嵌入这些 entitlements，便于 SideStore、AltStore 在重签时识别，不使用开发者证书。
+ 
