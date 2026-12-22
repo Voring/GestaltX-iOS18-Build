@@ -1,0 +1,85 @@
+name: Build GestaltX (iOS 18)
+
+# 拉取上游 huami1314/GestaltX，套用 ios18.patch（iOS 18 兼容改造），用 GitHub
+# 托管的 macOS runner 出 ad-hoc 签名 IPA，并把 IPA 与补丁挂到 Release。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gestaltx-ios18-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Checkout builder
+        uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          set -euo pipefail
+          ls -d /Applications/Xcode*.app
+          newest="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          sudo xcode-select -s "$newest"
+          xcodebuild -version
+
+      - name: Fetch GestaltX and apply the iOS 18 patch
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/huami1314/GestaltX.git src
+          cd src
+          git apply --verbose "$GITHUB_WORKSPACE/ios18.patch"
+          git --no-pager diff --stat
+
+      - name: Cache native device console
+        id: console-cache
+        uses: actions/cache@v4
+        with:
+          path: src/Native/DeviceConsole/build/GXDeviceConsole.xcframework
+          key: gxconsole-${{ runner.os }}-${{ hashFiles('ios18.patch') }}
+
+      - name: Build native device console
+        if: steps.console-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          command -v nasm >/dev/null || brew install nasm
+          cd src/Native/DeviceConsole
+          ./build-xcframework.sh
+
+      - name: Build IPA
+        id: build
+        run: |
+          set -euo pipefail
+          cd src
+          export BUILD_DATE="$(date -u +%F)"
+          .github/scripts/build-ipa.sh "$RUNNER_TEMP/ipa"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GestaltX-iOS18-${{ steps.build.outputs.version }}
+          path: ${{ steps.build.outputs.ipa }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IPA: ${{ steps.build.outputs.ipa }}
+          VERSION: ${{ steps.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag="ios18-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" \
+            --title "GestaltX ${VERSION} (iOS 18 build ${GITHUB_RUN_NUMBER})" \
+            --notes "GestaltX ${VERSION} built from huami1314/GestaltX with ios18.patch. Supports iOS 18.0 - 27.4 Beta. Ad-hoc signed: re-sign with your own certificate and a shared App Group before installing." \
+            "$IPA" ios18.patch
